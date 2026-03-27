@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+import os
 
 app = Flask(__name__)
 
@@ -8,6 +9,10 @@ customers = {
     2: {"name": "Alice", "orders": [103]}
 }
 
+@app.route('/')
+def home():
+    return "Customer Service is Running!"
+
 @app.route('/customers/<int:id>/orders', methods=['GET'])
 def get_customer_orders(id):
     customer = customers.get(id)
@@ -16,4 +21,4 @@ def get_customer_orders(id):
     return jsonify({"orders": customer["orders"]})
 
 if __name__ == '__main__':
-    app.run(port=5000)
+    app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 10000)))
